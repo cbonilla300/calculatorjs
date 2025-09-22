@@ -5,7 +5,7 @@
 // Takes in a number and updates the readonly display input
 function updateDisplay(value) {
   const display = document.getElementById("display");
-  display.value = String(parseFloat(value));
+  display.value = String(value);
 }
 
 // Gets the value from the readonly display input
@@ -41,7 +41,9 @@ console.log("Initial value of display: ", getDisplay());
  * 6. Don't forget to call updateDisplay() at the end to refresh the screen!
  */
 let firstOperand = null;
-let waitin
+let waitingForSecond = false;
+let operator = null;
+let currentDisplay = "0";
 function handleInput(input) {
   console.log(`Button clicked: ${input}`);
   // Your code here
@@ -51,8 +53,9 @@ function handleInput(input) {
 
   // Handle if input is number
   if (!isNaN(input)) {
+    
     console.log(`You entered ${input}`);
-    handleNumber(input);
+    handleNumber(input );
   }  
   else if(input === ".") {
       handleDecimal(input);
@@ -70,9 +73,9 @@ function handleInput(input) {
 
   }
   else if (input === "=") {
-    e
+    
   }
-  updateDisplay(input);
+  updateDisplay(currentDisplay);
   // Don't forget to call updateDisplay() at the end!
 }
 
@@ -81,6 +84,24 @@ function handleInput(input) {
 // Each should take two parameters (first, second) and return the result
 // Don't forget to add console.log statements for debugging!
 // Remember: division should check for division by zero and return "Error"
+const add = (first, second) => {
+  return  first + second;
+}
+
+const subtract = (first, second) => {
+  return first - second;
+};
+
+const multiply = (first, second) => {
+  return first * second;
+};
+
+const divide = (first, second) => {
+  if (first === 0 || second === 0) {
+    console.log("can not divide by 0")
+  }
+  return first / second;
+};
 
 /**
  * Handles number input (0-9)
@@ -91,6 +112,17 @@ function handleNumber(number) {
   // This function should update the display with updateDisplay
   // for example, if we have the number 9 already and are adding another 9
   // Consider: Are we starting fresh? Continuing a number?
+  if (currentDisplay === '0') {
+    currentDisplay = number;
+    console.log(`Your current display is ${currentDisplay}`);
+    
+  } else {
+    currentDisplay += number;
+    console.log(`Your current display is ${currentDisplay}`);
+    
+  }
+  
+  updateDisplay(currentDisplay);
 }
 
 /**
@@ -99,6 +131,19 @@ function handleNumber(number) {
 function handleDecimal() {
   // Your code here
   // Make sure you don't add multiple decimal points to one number
+  if(waitingForSecond) {
+    currentDisplay = "0.";
+    waitingForSecond = false;
+    updateDisplay(currentDisplay);
+  }
+  if (!currentDisplay.includes(".")) {
+    currentDisplay += ".";
+    console.log(`You added a: . `);
+    updateDisplay(currentDisplay);
+  } else {
+    console.log(`You cant add a second: .`)
+  }
+  
 }
 
 /**
@@ -110,6 +155,19 @@ function handleOperator(nextOperator) {
   // Store the operator
   // Store the first number
   // Prepare for the second number input
+  if (waitingForSecond) {
+    operator = nextOperator;
+    console.log(`You changed your operator to: ${operator}`);
+  } 
+ 
+  else if(operator) {
+    operator = nextOperator;
+    let result;
+  } else {
+    console.log("Enter operator");
+
+  }
+ 
 }
 
 /**
@@ -127,4 +185,9 @@ function executeOperation() {
 function resetCalculator() {
   // Your code here
   // Reset all state variables and display
+   firstOperand = null;
+   waitingForSecond = false;
+   operator = null;
+   currentDisplay = "0";
+   updateDisplay(currentDisplay);
 }
